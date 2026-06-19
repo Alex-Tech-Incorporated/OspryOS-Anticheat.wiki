@@ -38,11 +38,43 @@ Noclip Detection is highly customizable, please check out [Data]() for Noclip Se
 > [!IMPORTANT]
 > As of right now, this part only covers the `AggressiveMode` of the Anti-Noclip.
 
+
+
 ### Aggressive Mode
 **`AggressiveMode` as the name implies, is a lot more aggressive then regular Raycasting checks, it checks if the `HumanoidRootPart` has `CanColide` enabled.** If it is disabled, the Player will be kicked.
 
 > [!TIP]
-> Raycasting checks to not get disabled if `AggressiveMode` is enabled
+> Raycasting checks do not get disabled if `AggressiveMode` is enabled
+
+### Precision Mode
+
+This setting is a value set between 0-3 that controls how precise the validation is for noclips. Usually this value is set to the default of 2.
+
+> [!WARNING]
+> Setting the value outside of the range may lead to unexpected behavior!
+
+### Max Allocated Violations
+
+This setting is self explanatory. It controls how many violations a player can allocate before they are kicked.
+
+### Allocations Per Cycle Count
+
+This setting is self explanatory. It controls how many times a cycle will run for and when it resets the violations of the player.
+
+### Ignore Water For Casting
+
+This setting internally controls if raycasts account for water terrain, its recommended to not change this setting unless needed.
+
+### Noclip Evaluation Vector
+
+This controls the direction/length the raycast takes from the HumanoidRootPart 
+
+> [!TIP]
+> A raycast is the anticheat drawing a "arrow" from the HumanoidRootPart with a specified length/direction. The default creates a arrow within the player's body and with a super short distance. If this arrow hits something like a wall, we know for sure the player is inside something they shouldnt be in.
+
+> [!WARNING]
+> Do not change this value if you don't know what your doing as it may lead to false-positive behavior!
+
 
 ## Dex Detection
 Dex Detection targets the basic Dex Explorer Script, and kicks a Player if they are caught. Special thanks to [@devomebtnac](https://www.roblox.com/users/177766193/profile) for the Dex Detection methood, check out the Anticheat's Credits in its [README](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/blob/main/README.md) file.
