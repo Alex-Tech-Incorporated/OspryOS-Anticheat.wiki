@@ -7,10 +7,10 @@ You can get the files required for the Anticheat, Loader and MainModule directly
 2. Place the Loader in ServerScriptService
 
 > [!TIP]
-> Placing the Loader in ServerScriptService is optional, but highly recommended.
+> Placing the Loader in ServerScriptService prevents Exploiters from editting Config Files (which is highly unlikely)
 
 3. Go to `Loader > Config > Settings` and enable `LoadLocally` or upload the MainModule and replace `MainModule` with the ID if you upload Module
-> [!WARNING]
+> [!IMPORTANT]
 > Make sure that `LoadLocally` is set to `false` when requiring the MainModule!
 
 ## Setting up the MainModule (Loaded locally)
@@ -30,7 +30,7 @@ The Anticheat offers a few settings to configure it, **found within the Settings
 ## Development and Debugging
 The Anticheat has a few Settings for Development, found under the "Development" Category, there you can find an Options for a Debug Mode, an option to Load a local Module and the MainModule ID, if you wish to require it.
 
-> [!WARNING]
+> [!CAUTION]
 > Debug Mode **WILL** disable all Client-side Protections and Players will not be kicked, **use for Development or Debug purposes only.**
 
 ## Detections
