@@ -13,7 +13,7 @@ Magnitude Detection compares previous position values from the `HumanoidRootPart
 > [!IMPORTANT]
 > The `WhitelistedStates` Table only accepts number values, please check out Roblox's [Humanoid State Types](https://create.roblox.com/docs/en-us/reference/engine/enums/HumanoidStateType)
 
-> [!TIP]
+> [!NOTE]
 > **`PlatformStanding`, aka State `14` is blocked by default**, as `PlatformStanding` is used allot for flight exploits.
 > You can disable it by setting `CheckPlatformStanding` to `false` in Data.
 
@@ -29,22 +29,20 @@ Btools Detection attempts to find F3x's Btools in the Player's Backpack and Char
 ## Gui Detection
 **Gui Detection compares Gui's within the Player's PlayerGui with Gui's within StarterGui or checks for specific Gui Names**, if a Gui is not in StarterGui or not named exactly the same as on the whitelist in [Data](), the Player will be warned (Or kicked if `Warnings` is disabled).
 
-> [!WARNING]
+> [!CAUTION]
 > GuiDetection is **NOT RECOMMENDED** to be used **UNDER ANY CIRCUMSTANCES**. This can cause al lot of false positives, and allot of innocent Players to be kicked or warned.
 > **Only use if your Game has strict Gui enforcements!**
 
 ## Noclip Detection
 Noclip Detection is highly customizable, please check out [Data]() for Noclip Settings, and always test properly so the Raycasting settings match your game!
-> [!IMPORTANT]
-> As of right now, this part only covers the `AggressiveMode` of the Anti-Noclip.
-
-
 
 ### Aggressive Mode
 **`AggressiveMode` as the name implies, is a lot more aggressive then regular Raycasting checks, it checks if the `HumanoidRootPart` has `CanColide` enabled.** If it is disabled, the Player will be kicked.
 
 > [!TIP]
 > Raycasting checks do not get disabled if `AggressiveMode` is enabled
+
+
 
 ### Precision Mode
 
@@ -79,7 +77,7 @@ This controls the direction/length the raycast takes from the HumanoidRootPart
 ## Dex Detection
 Dex Detection targets the basic Dex Explorer Script, and kicks a Player if they are caught. Special thanks to [@devomebtnac](https://www.roblox.com/users/177766193/profile) for the Dex Detection methood, check out the Anticheat's Credits in its [README](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/blob/main/README.md) file.
 
-> [!IMPORTANT]
+> [!NOTE]
 > This Detection won't work on any executors with a functioning cloneref
 > *(If they are running a version with cloneref)*
 
@@ -103,5 +101,5 @@ This was taken directly from [@devomebtnac](https://www.roblox.com/users/1777661
 > [!IMPORTANT]
 > AWP Injection Detection requires at least 8 violations to kick the Player
 
-> [!TIP]
+> [!NOTE]
 > AWP Injection Detection is disabled in the Studio environment
