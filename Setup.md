@@ -32,3 +32,6 @@ The Anticheat has a few Settings for Development, found under the "Development" 
 
 > [!WARNING]
 > Debug Mode **WILL** disable all Client-side Protections and Players will not be kicked, **use for Development or Debug purposes only.**
+
+## Detections
+Please check out the Wiki Page on the [Anticheat's Detections](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Detections) for the best overview on all Detections the Anticheat has to offer.
