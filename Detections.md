@@ -2,13 +2,13 @@
 This part of the Wiki details all Server-sided Detections in detail.
 
 ## Magnitude Detection
-Magnitude Detection compares previous position values from the `HumanoidRootPart` and checks if they are above a certian threshold within a specific amount of time, which can be set in [Data](), if this threshold is exceeded, the Player will be warned (Or kicked if `Warnings` is disabled).
+Magnitude Detection compares previous position values from the `HumanoidRootPart` and checks if they are above a certian threshold within a specific amount of time, which can be set in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#magnitude-checks), if this threshold is exceeded, the Player will be warned (Or kicked if `Warnings` is disabled).
 
 > [!IMPORTANT]
 > Make sure you have `WhitelistedStates` set up! As Magnitude Detection checks for abnormal Humanoid States before kicking a Player, **this will be toggleable in the future**
 
 ## Humanoid Detection
-**Humanoid Detection checks if the new Humanoid State has changed to anything not Whitelisted or PlatformStanding**, and then kicks the Player. You can configure the Whitelist in [Data]().
+**Humanoid Detection checks if the new Humanoid State has changed to anything not Whitelisted or PlatformStanding**, and then kicks the Player. You can configure the Whitelist in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#humanoid-checks).
 
 > [!IMPORTANT]
 > The `WhitelistedStates` Table only accepts number values, please check out Roblox's [Humanoid State Types](https://create.roblox.com/docs/en-us/reference/engine/enums/HumanoidStateType)
@@ -27,51 +27,25 @@ Btools Detection attempts to find F3x's Btools in the Player's Backpack and Char
 > This Detection tends to break a lot, we are currently working to fix it
 
 ## Gui Detection
-**Gui Detection compares Gui's within the Player's PlayerGui with Gui's within StarterGui or checks for specific Gui Names**, if a Gui is not in StarterGui or not named exactly the same as on the whitelist in [Data](), the Player will be warned (Or kicked if `Warnings` is disabled).
+**Gui Detection compares Gui's within the Player's PlayerGui with Gui's within StarterGui or checks for specific Gui Names**, if a Gui is not in StarterGui or not named exactly the same as on the whitelist in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#gui-detection), the Player will be warned (Or kicked if `Warnings` is disabled).
 
 > [!CAUTION]
 > GuiDetection is **NOT RECOMMENDED** to be used **UNDER ANY CIRCUMSTANCES**. This can cause al lot of false positives, and allot of innocent Players to be kicked or warned.
 > **Only use if your Game has strict Gui enforcements!**
 
 ## Noclip Detection
-Noclip Detection is highly customizable, please check out [Data]() for Noclip Settings, and always test properly so the Raycasting settings match your game!
+Noclip Detection is highly customizable, please check out [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#noclip-detection) for Noclip Settings, and always test properly so the Raycasting settings match your game!
 
 ### Aggressive Mode
-**`AggressiveMode` as the name implies, is a lot more aggressive then regular Raycasting checks, it checks if the `HumanoidRootPart` has `CanColide` enabled.** If it is disabled, the Player will be kicked.
+**`AggressiveMode` as the name implies, is a lot more aggressive then regular Raycasting checks, it checks if the `HumanoidRootPart` has `CanColide` enabled.** If it is disabled, the Player will be kicked. **This feature can be enabled by setting `AggressiveCharacterValidation` to `true` within the Loader's Data ModuleScript.**
 
 > [!TIP]
 > Raycasting checks do not get disabled if `AggressiveMode` is enabled
 
 
 
-### Precision Mode
-
-This setting is a value set between 0-3 that controls how precise the validation is for noclips. Usually this value is set to the default of 2.
-
-> [!WARNING]
-> Setting the value outside of the range may lead to unexpected behavior!
-
-### Max Allocated Violations
-
-This setting is self explanatory. It controls how many violations a player can allocate before they are kicked.
-
-### Allocations Per Cycle Count
-
-This setting is self explanatory. It controls how many times a cycle will run for and when it resets the violations of the player.
-
-### Ignore Water For Casting
-
-This setting internally controls if raycasts account for water terrain, its recommended to not change this setting unless needed.
-
-### Noclip Evaluation Vector
-
-This controls the direction/length the raycast takes from the HumanoidRootPart 
-
-> [!TIP]
-> A raycast is the anticheat drawing a "arrow" from the HumanoidRootPart with a specified length/direction. The default creates a arrow within the player's body and with a super short distance. If this arrow hits something like a wall, we know for sure the player is inside something they shouldnt be in.
-
-> [!WARNING]
-> Do not change this value if you don't know what your doing as it may lead to false-positive behavior!
+### Raycasting
+Noclip Detection uses Raycasting by default, please check out the [Data page for Noclip Detection](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#noclip-detection) on our Wiki to learn more!
 
 
 ## Dex Detection
