@@ -24,7 +24,7 @@ This part of the Wiki details all Client-sided Detections in detail.
 Btools Detection attempts to find F3x's Btools in the Player's Backpack and Character
 
 > [!WARNING]
-> This Detection tends to break a lot, we are currently working to fix it
+> Btools Detecion tends to be a bit unreliable, it may not Initialize first try.
 
 ## Gui Detection
 **Gui Detection compares Gui's within the Player's PlayerGui with Gui's within StarterGui or checks for specific Gui Names**, if a Gui is not in StarterGui or not named exactly the same as on the whitelist in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#gui-detection), the Player will be warned (Or kicked if `Warnings` is disabled).
