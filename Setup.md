@@ -22,7 +22,7 @@ You can get the files required for the Anticheat, Loader and MainModule directly
 The Anticheat offers a few settings to configure it, **found within the Settings Module are settings related to Detections, Behavior and Development.**
 
 ## Anticheat Data Settings
-**If you wish to configure Anticheat Detections to fit your needs, the Data Module within the Loader's Config is essential.** This Module gives you the option to configure certian Detections like Humanoid Detection, Noclip Detection and others.
+**If you wish to configure Anticheat Detections to fit your needs, the [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data) Module within the Loader's Config is essential.** This Module gives you the option to configure certian Detections like Humanoid Detection, Noclip Detection and others.
 
 > [!IMPORTANT]
 > **Always test your Settings and Detection changes properly** before publishing a version of your Game with the Anticheat!
