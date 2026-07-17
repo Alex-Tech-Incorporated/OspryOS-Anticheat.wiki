@@ -1,5 +1,5 @@
 # Anticheat Data Variables
-This part of the Wiki will detail all Data variables within the Anticheat's Data ModuleScript.
+This part of the Wiki will detail all Data variables within the Loader's Data ModuleScript.
 
 # Server-Sided
 ## Humanoid Checks
@@ -12,7 +12,8 @@ The `HumanoidChecks` Table contains all Settings for the Server's State change D
 `CheckPlatformStanding` checks for State 14, aka "PlatformStanding". **This check WILL ignore the Whitelist, even if State 14 is whitelisted it will be ignored**.
 
 > [!NOTE]
-> State 14 is used allot for flight exploits, so it is recommended to be enabled. **Only disable if it causes issues, which is highly unlikely.**
+> State 14 is very common for flight exploits, so it is enabled by default and recommended to stay enabled.
+> **Only disable if it causes issues, which is highly unlikely.**
 
 ## Magnitude Checks
 The `MagnitudeChecks` Table contains all Settings for the Server's `MagnitudeChecks` Detection.
@@ -28,7 +29,7 @@ The `MagnitudeChecks` Table contains all Settings for the Server's `MagnitudeChe
 
 > [!NOTE]
 > While `CheckTime` and `CheckDelay` may seem identical, they are not.
-> `CheckDelay` only delays the comparison between Values, while `CheckTime` is the duration until the Server runs the function.
+> **`CheckDelay` only delays the comparison between Values, while `CheckTime` is the duration until the Server runs the function.**
 
 # Client-Sided
 ## Noclip Detection
