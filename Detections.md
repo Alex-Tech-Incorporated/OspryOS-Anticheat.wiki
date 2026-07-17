@@ -24,13 +24,13 @@ This part of the Wiki details all Client-sided Detections in detail.
 Btools Detection attempts to find F3x's Btools in the Player's Backpack and Character
 
 > [!WARNING]
-> Btools Detecion tends to be a bit unreliable, it may not Initialize first try.
+> Btools Detecion tends to be a unreliable, it may not Initialize first try.
 
 ## Gui Detection
 **Gui Detection compares Gui's within the Player's PlayerGui with Gui's within StarterGui or checks for specific Gui Names**, if a Gui is not in StarterGui or not named exactly the same as on the whitelist in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#gui-detection), the Player will be warned (Or kicked if `Warnings` is disabled).
 
 > [!CAUTION]
-> GuiDetection is **NOT RECOMMENDED** to be used **UNDER ANY CIRCUMSTANCES**. This can cause al lot of false positives, and allot of innocent Players to be kicked or warned.
+> GuiDetection is **NOT RECOMMENDED** to be used **UNDER ANY CIRCUMSTANCES**. This can cause al lot of false positives, and a lot of innocent Players to be kicked or warned.
 > **Only use if your Game has strict Gui enforcements!**
 
 ## Noclip Detection
@@ -71,9 +71,6 @@ This was taken directly from [@devomebtnac](https://www.roblox.com/users/1777661
 -- we use a ratio so that slow pcs arent punished for being slow,
 -- instead comparing execution time between a base test and getfenv
 ```
-
-> [!IMPORTANT]
-> AWP Injection Detection requires at least 8 violations to kick the Player
 
 > [!NOTE]
 > AWP Injection Detection is disabled in the Studio environment
