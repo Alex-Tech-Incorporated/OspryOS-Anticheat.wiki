@@ -25,7 +25,7 @@ These are all functions you can use with the _G API
 > `ModeratorMessage` is not shown to the Player.
 
 > [!WARNING]
-> If Using `.Warn()` while `Warnings` is `false` **WILL** Kick the Player!
+> Using `.Warn()` while `Warnings` is `false` **WILL** Kick the Player!
 
 | Function     |  Description   |     Usage     |
 | :---         |     :---       |          :--- |
