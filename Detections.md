@@ -30,7 +30,7 @@ Btools Detection attempts to find F3x's Btools in the Player's Backpack and Char
 **Gui Detection compares Gui's within the Player's PlayerGui with Gui's within StarterGui or checks for specific Gui Names**, if a Gui is not in StarterGui or not named exactly the same as on the whitelist in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#gui-detection), the Player will be warned (Or kicked if `Warnings` is disabled).
 
 > [!CAUTION]
-> GuiDetection is **NOT RECOMMENDED** to be used **UNDER ANY CIRCUMSTANCES**. This can cause al lot of false positives, and a lot of innocent Players to be kicked or warned.
+> GuiDetection is **NOT RECOMMENDED** to be used **UNDER ANY CIRCUMSTANCES**. This can cause a lot of false positives, and a lot of innocent Players to be kicked or warned.
 > **Only use if your Game has strict Gui enforcements!**
 
 ## Noclip Detection
