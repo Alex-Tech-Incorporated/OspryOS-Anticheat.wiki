@@ -8,10 +8,10 @@ Follow our [Setup Guide](https://github.com/Alex-Tech-Incorporated/OspryOS-Antic
 > Please put your Loader into ServerScriptService, this prevents Exploiters from being able to tamper Settings
 
 ## External Sources
-The Anticheat since 3.0 uses some External Sources, that being the [Remotes](https://devforum.roblox.com/t/remotes-%E2%80%94-natural-type-checking-debounce-and-more/3379709) Module from [@Evercyan](https://gist.github.com/EvercyanRBX) and the [Dex and AWP Detection](https://devforum.roblox.com/t/awp-injection-detection-hook-detection-infinite-yield-detection-dex-explorer-detection/3560554) methoods from [@devomebtnac](https://www.roblox.com/users/177766193/profile), please take a look at there DevForum Posts for more info!
+You can see all External Sources used by the Anticheat or its Repository by heading to the  [README](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/blob/main/README.md#external-sources) file within the Repo.
 
 ## Contributing
 This section is a Work in Progress! Check back later!
 
 ## License
-This Project is availible under the terms of AGPLv3 license.
+This Project is availible under the terms of [AGPLv3](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/blob/main/LICENSE) license.
