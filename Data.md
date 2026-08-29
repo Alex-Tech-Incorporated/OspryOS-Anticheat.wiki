@@ -31,6 +31,39 @@ The `MagnitudeChecks` Table contains all Settings for the Server's `MagnitudeChe
 > While `CheckTime` and `CheckDelay` may seem identical, they are not.
 > **`CheckDelay` only delays the comparison between Values, while `CheckTime` is the duration until the Server runs the function.**
 
+## HTTP
+The HTTP Category within Data allows you to customize certian elements of the Embed sent when using `SendToWebhook`.
+
+### Setting Embed Colors
+You can change the Embed's Color by looking at the `WarnColor` and `KickColor` locals.
+
+> [!NOTE]
+> The Color **locals only support Decimal Numbers**
+
+### Customizing the Embed
+
+> [!WARNING]
+> Do not edit the `GenerateEmbed` function unless you know what you are doing!
+
+**Variables list**
+| Variable | Function |
+| :---     | :---       |
+| Plr      | Literally just the Roblox Player |
+| Color    | A Decimal Number of the Embed's Color |
+| Fields   | The Embed's Fields which will be sent with the Payload |
+```lua
+GenerateEmbed = function(Plr : Player, Color : number, Fields : any)
+			return {
+				embeds = {{
+					title = "OspryOS Anticheat",
+					description = "@"..Plr.Name.." ("..Plr.UserId..")",
+					color = Color,
+					fields = Fields,
+				}}
+			}
+		end,
+```
+
 # Client-Sided
 ## Noclip Detection
 The `NoclipDetection` Table or known in the Client as `NoclipConfig`, are the Settings for `NoclipDetection`.
@@ -63,12 +96,12 @@ This controls the direction/length the raycast takes from the HumanoidRootPart
 ### `WhitelistedGuis`
 The `WhitelistedGuis` Table contains Names of Guis which are not in StarterGui and will therefore be ignored. (Basically Guis that were created with `Instance.new()`). You can find an example on how to add Guis below!
 
+> [!CAUTION]
+> **Setting this up can make it easier for Exploiters to use unauthorized Guis**, as the Check will ignore any ScreenGui with the Names within the Table.
+> Gui Detection is not recommended to be used for a reason. If you wish to use it, make sure there are no Guis being created with `Instance.new()`, and make sure all your Guis are within StarterGui.
+
 ```lua
 WhitelistedGuis = {
 	"MainMenu", "AdminGui"
 },
 ```
-
-> [!CAUTION]
-> **Setting this up can make it easier for Exploiters to use unauthorized Guis**, as the Check will ignore any ScreenGui with the Names within the Table.
-> Gui Detection is not recommended to be used for a reason. If you wish to use it, make sure there are no Guis being created with `Instance.new()`, and make sure all your Guis are within StarterGui.
