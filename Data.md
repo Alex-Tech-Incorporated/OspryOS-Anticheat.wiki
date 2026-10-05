@@ -1,6 +1,8 @@
 # Anticheat Data Variables
 This part of the Wiki will detail all Data variables within the Loader's Data ModuleScript.
 
+You can find it under `Loader` > `Config` > `Data`
+
 # Server-Sided
 ## Humanoid Checks
 The `HumanoidChecks` Table contains all Settings for the Server's State change Detection.
