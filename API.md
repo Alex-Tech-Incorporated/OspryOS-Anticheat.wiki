@@ -29,6 +29,6 @@ These are all functions you can use with the _G API
 
 | Function     |  Description   |     Usage     |
 | :---         |     :---       |          :--- |
-| Kick         | Kicks the Player, not really more to say about this. | `_G.OspryAC.Kick(Player, Reason, ModeratorMessage)` |
+| Kick         | Kicks the Player, not really more to say about this. | `_G.OspryAC.Kick(Player, Reason, ModeratorMessage, DisplayReason (boolean))` |
 | Warn         | Gives the Player a Warning, which will also be displayed | `_G.OspryAC.Warn(Player, Reason, ModeratorMessage, DisplayReason (boolean))` |
 | GetWarns     | Gets a Players current Warnings (Only the amount of Warnings, reasons are not stored) | `_G.OspryAC.GetWarns(Player)` |
