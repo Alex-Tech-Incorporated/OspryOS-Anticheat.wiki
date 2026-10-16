@@ -37,7 +37,7 @@ The `MagnitudeChecks` Table contains all Settings for the Server's `MagnitudeChe
 The HTTP Category within Data allows you to customize certian elements of the Embed sent when using `SendToWebhook`.
 
 ### Setting Embed Colors
-You can change the Embed's Color by looking at the `WarnColor` and `KickColor` locals.
+You can change the Embed's Color by looking at the `WarnColor`, `KickColor` and `LogColor` locals.
 
 > [!NOTE]
 > The Color **locals only support Decimal Numbers**
@@ -55,15 +55,15 @@ You can change the Embed's Color by looking at the `WarnColor` and `KickColor` l
 | Fields   | The Embed's Fields which will be sent with the Payload |
 ```lua
 GenerateEmbed = function(Plr : Player, Color : number, Fields : any)
-			return {
-				embeds = {{
-					title = "OspryOS Anticheat",
-					description = "@"..Plr.Name.." ("..Plr.UserId..")",
-					color = Color,
-					fields = Fields,
-				}}
-			}
-		end,
+	return {
+		embeds = {{
+			title = "OspryOS Anticheat",
+			description = Plr and `@{Plr.Name} ({Plr.UserId})` or `System log`,
+			color = Color,
+			fields = Fields,
+		}}
+	}
+end,
 ```
 
 # Client-Sided
