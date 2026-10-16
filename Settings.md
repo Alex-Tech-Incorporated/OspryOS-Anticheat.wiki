@@ -17,6 +17,12 @@ Toggles the Server's Magnitude change Detection
 > Make sure you have the [Humanoid State Whitelist](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#whitelistedstates) set up in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data) before using it
 
 # Client-Sided Detections
+## `Load_Timeout`
+The Time (in seconds) before a Client is counted as "timed-out" while loading
+
+## `Punish_Timeouts`
+If enabled, player's will be kicked if there Client times out. If disabled, there will only be a log message sent in the Console and to a Webhook (if enabled).
+
 ## `NoclipDetection`
 Toggles the Client's Noclip Detection option
 
