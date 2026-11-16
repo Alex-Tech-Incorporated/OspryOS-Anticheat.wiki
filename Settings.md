@@ -7,21 +7,15 @@ You can find it under `Loader` > `Config` > `Settings`
 ## `HumanoidChecks`
 Toggles the Server's Humanoid State change Detection
 
-> [!IMPORTANT]
-> Make sure you have the [Humanoid State Whitelist](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#whitelistedstates) set up in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data) before using it
-
 ## `MagnitudeChecks`
 Toggles the Server's Magnitude change Detection
 
 > [!IMPORTANT]
-> Make sure you have the [Humanoid State Whitelist](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#whitelistedstates) set up in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data) before using it
+> Make sure you have the [Humanoid State Whitelist](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data#whitelistedstates) set up in [Data](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Data) before using Magnitude or Humanoid Checks to fit your game's needs!
 
 # Client-Sided Detections
 ## `Load_Timeout`
 The Time (in seconds) before a Client is counted as "timed-out" while loading
-
-## `Punish_Timeouts`
-If enabled, player's will be kicked if there Client times out. If disabled, there will only be a log message sent in the Console and to a Webhook (if enabled).
 
 ## `NoclipDetection`
 Toggles the Client's Noclip Detection option
@@ -48,39 +42,56 @@ Toggles the Client's Gui Detection option
 ## `DexDetection`
 Toggles the Client's Dex Detection option
 
-> [!NOTE]
-> Dex Detection can cause false positives under certian circumstances, and can be bypassed if an executor has a functioning cloneref.
+> [!IMPORTANT]
+> This detection won't work if the Exector has a functioning cloneref!
 >
-> Please check out our [Data Page for Dex Detection](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Detections#dex-detection) for more information
-
-## `AWPDetection`
-Toggles the Client's AWP Detection option, targetting Users using the AWP Executor for Roblox
-
-> [!CAUTION]
-> AWP is no more, and this Detection has been deprecated. It may be removed in a future update.
+> It can also cause false positives! Check [the Detections page](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Detections#dex-detection) for more info.
 
 # Anticheat Behavior
-## `ShowKickReason`
-If enabled, Users will be able to see there Kick Reason, this also includes the Kick Message within the Kick Announcement.
 
-**This option can be overwritten using the _G API for Warnings.**
+## Reason visibility
+### `ShowKickReason`
+If enabled, Playerwill be able to see there Kick or Ban Reasons, this also includes the Reason within the Kick Announcement
 
-## `AnnounceKicks`
-If enabled, all Players in a Server where an Exploiter was kicked will get a Gui showing who was kicked, and why if `ShowKickReason` is enabled.
+> [!NOTE]
+> **There are two ways how a Reason can still be displayed**
+> 
+> 1. The Module is inlcuded in the `AlwaysShowReason` table
+> 2. The _G API is called with `showReason` set to `true`
 
-## `Warnings`
-Toggles the Anticheat's ability on giving Warnings for certian Detections.
+### `AlwaysShowReason`
+A list of Anticheat Modules where the Kick Reason is always displayed, even if `ShowKickReason` is `false`
 
-## `Max_Warns`
+### `AnnounceKicks`
+If enabled, all Players in a Server where someone was kicked will get an Announcement popup that someone was kicked for Exploiting.
+
+> [!NOTE]
+> The Reason will be displayed if `ShowKickReason` is set to `true`
+
+## Warnings
+### `Max_Warns`
 The maximum amount of Warnings that a User is allowed to recieve per server.
 
-## `Strict_Tokens`
+## Ban Settings
+Settings for the `"ban"` type for Punishments
+
+### `Ban_Reason`
+The Reason displayed to the Player if they are Banned (Default: `"You have been Banned for Exploiting. %s"`)
+
+### `Ban_Duration`
+How long the Player should be banned for (in seconds), `0` or `-1` is permanent (Default: `-1`)
+
+### `Exclude_Alts`
+Determines if Alternate Accounts should be excluded (so, ignored) if a Player is Banned (Default: `false`)
+
+## Misc
+### `Strict_Tokens`
 If enabled, Tokens can only be called once by the Client per session.
 
-## `GetReq_RequireToken`
+### `GetReq_RequireToken`
 If enabled, all requests trying to get data from the Server require the Client's Token.
 
-## `API`
+### `API`
 Allows use of the `_G.OspryAC` API. For more info, [check out our Wiki Page on the _G API](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/API).
 
 ## HTTP Options
@@ -99,6 +110,39 @@ The Base URL for Webhooks being sent using HTTP Secrets.
 ### `HTTP_SecretKey`
 The Key for the HTTP Secret.
 
+# Punishments
+The `Punishments` table includes a list of Anticheat Modules (by name), so the Anticheat knows what to do if that Module is tripped. `"Unknown"` serves as a fallback incase a Module Name is sent to the function that does not exist.
+
+## Support types
+```lua
+"warn" -- Gives the Player a Warning
+"kick" -- Kicks the Player from the Game
+"ban" -- Uses Roblox's BanAsync() function to Ban the Player from the Game
+"log" -- Does nothing to the Player, but sends the trip to a Webhook.
+```
+
+> [!WARNING]
+> I do not recommend using "ban" on **ANY** client checks. As Client checks are far more likely to cause false positives.
+>
+> You can set up the Ban Duration, Reason and if Alt Accounts should be excluded under `Behavior`.
+
+## Default values
+```lua
+["HumanoidCheck"] = "Kick",
+["MagnitudeCheck"] = "Warn",
+		
+["Noclip"] = "Kick",
+["Btools"] = "Kick",
+["Gui"] = "Log",
+["Dex"] = "Kick",
+		
+["Load_Timeout"] = "Log",
+["Invalid_Token"] = "Kick",
+["Tamper_Attempt"] = "Kick",
+
+["Unknown"] = "Kick",
+```
+
 # Whitelists
 ## `AdonisWhitelist`
 Allows the Anticheat to check `_G.Adonis` of the Adonis Admin System to check if a Player is above a specific Rank.
@@ -109,17 +153,29 @@ The Minimum Admin Level required for someone to be ignored by the Anticheat.
 ## `Players`
 A Table of User ID's or Usernames that will be ignored by the Anticheat.
 
+### Adding Players
+```lua
+-- "USERNAME", UserId
+{"Player1", 123456}
+```
+
 ## `Groups`
 A Table of Groups and Minimum Ranks within those Groups, who will be ignored by the Anticheat.
+
+### Adding a Group
+```lua
+-- [GROUP_ID] = MIN_RANK
+{[123456] = 255, [78910] = 100}
+```
 
 # Development
 This section is intended for Anticheat Development.
 
 ## `LoadLocally`
-Loads a local version of the MainModule within `ServerScriptService`
+Loads a local version of the MainModule within `ServerScriptService` (Default: `false`)
 
 ## `DebugMode`
-Enables Debug Mode for the Anticheat
+Enables Debug Mode for the Anticheat (Default: `false`)
 
 > [!CAUTION]
 > Debug Mode will disable Client-Sided Protections, enable excessive Debug Prints and disable Users being kicked from the Server.
