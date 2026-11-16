@@ -37,10 +37,18 @@ The `MagnitudeChecks` Table contains all Settings for the Server's `MagnitudeChe
 The HTTP Category within Data allows you to customize certian elements of the Embed sent when using `SendToWebhook`.
 
 ### Setting Embed Colors
-You can change the Embed's Color by looking at the `WarnColor`, `KickColor` and `LogColor` locals.
+You can change the Embed's Color by changing the `WarnColor`, `KickColor`, `BanColor` or `LogColor` locals.
 
 > [!NOTE]
-> The Color **locals only support Decimal Numbers**
+> **The colors are decimal numbers!**
+
+**Default values:**
+```lua
+KickColor = 16711680,
+WarnColor = 16744192,
+BanColor = 11797508,
+LogColor = 3168504,
+```
 
 ### Customizing the Embed
 
@@ -51,6 +59,7 @@ You can change the Embed's Color by looking at the `WarnColor`, `KickColor` and 
 | Variable | Function |
 | :---     | :---       |
 | Plr      | Literally just the Roblox Player |
+| Action   | The action which was executed |
 | Color    | A Decimal Number of the Embed's Color |
 | Fields   | The Embed's Fields which will be sent with the Payload |
 ```lua
