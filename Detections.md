@@ -61,7 +61,9 @@ Dex Detection targets the basic Dex Explorer Script, and kicks a Player if they 
 ## AWP Injection Detection
 
 > [!CAUTION]
-> AWP Detection is deprecated, and will be removed in the future.
+> **AWP Detection is deprecated, and has been removed with Version 3.3.2.**
+>
+> The Documentation will be preserved for Users maintaining a fork of Version 3.3.1
 
 Targets the AWP Executor and tries to check if it was injected into the Client, by targeting getfenv timing flaws. If there is a timing flaw, it will be added to the `violations` counter. And yes, AWP can literally be detected by a localscript.
 
