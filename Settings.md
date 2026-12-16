@@ -95,20 +95,7 @@ If enabled, all requests trying to get data from the Server require the Client's
 Allows use of the `_G.OspryAC` API. For more info, [check out our Wiki Page on the _G API](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/API).
 
 ## HTTP Options
-### `SendToWebhook`
-If enabled, Actions taken by the Anticheat will be sent to a Webhook.
-
-### `Webhook_URL`
-The Webhook URL for the `SendToWebhook` option.
-
-### `Use_HTTPSecret`
-Allows the use of Roblox's HTTP Secrets instead of pasting in a Webhook URL into the Settings ModuleScript.
-
-### `HTTP_Secret_BaseURL`
-The Base URL for Webhooks being sent using HTTP Secrets.
-
-### `HTTP_SecretKey`
-The Key for the HTTP Secret.
+Please take a look at the [Webhooks Wiki Page](https://github.com/Alex-Tech-Incorporated/OspryOS-Anticheat/wiki/Webhooks) for more information on HTTP Settings.
 
 # Punishments
 The `Punishments` table includes a list of Anticheat Modules (by name), so the Anticheat knows what to do if that Module is tripped. `"Unknown"` serves as a fallback incase a Module Name is sent to the function that does not exist.
